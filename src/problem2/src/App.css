@@ -1,0 +1,51 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1c1d3a 0%, transparent 60%),
+    #0b0c1a;
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.app-footer {
+  font-size: 0.76rem;
+  color: #5a5f78;
+  letter-spacing: 0.01em;
+}
+
+/* Ambient gradient blobs for a polished backdrop. */
+.app-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.app-glow--1 {
+  width: 420px;
+  height: 420px;
+  background: #6366f1;
+  top: -120px;
+  left: -80px;
+}
+.app-glow--2 {
+  width: 380px;
+  height: 380px;
+  background: #a855f7;
+  bottom: -120px;
+  right: -60px;
+}

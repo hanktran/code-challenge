@@ -1,0 +1,153 @@
+.ts-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 10, 25, 0.6);
+  backdrop-filter: blur(4px);
+  animation: ts-fade 0.15s ease-out;
+}
+
+.ts-modal {
+  width: min(420px, 100%);
+  max-height: min(560px, 90vh);
+  display: flex;
+  flex-direction: column;
+  background: #161726;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: ts-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
+}
+
+.ts-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ts-close {
+  border: none;
+  background: transparent;
+  color: #9aa0b4;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.ts-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ts-search {
+  position: relative;
+  margin: 0 20px 8px;
+}
+.ts-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #6b7088;
+  pointer-events: none;
+}
+.ts-search-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f1020;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ts-search-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.ts-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px 8px 8px;
+  overflow-y: auto;
+}
+
+.ts-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.ts-item:hover:not(:disabled),
+.ts-item:focus-visible {
+  background: rgba(99, 102, 241, 0.16);
+  outline: none;
+}
+.ts-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ts-item-symbol {
+  font-weight: 600;
+}
+.ts-item-price {
+  margin-left: auto;
+  color: #9aa0b4;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+.ts-item-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #c4b5fd;
+  background: rgba(168, 85, 247, 0.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.ts-empty {
+  list-style: none;
+  padding: 28px 12px;
+  text-align: center;
+  color: #9aa0b4;
+  font-size: 0.9rem;
+}
+
+@keyframes ts-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ts-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
