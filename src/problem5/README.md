@@ -8,6 +8,9 @@ The service implements the five CRUD operations plus a health check over a singl
 
 | Method | Path             | Description                                           |
 | ------ | ---------------- | ----------------------------------------------------- |
+| GET    | `/`              | Service index (lists available endpoints)             |
+| GET    | `/docs`          | Interactive API documentation (Swagger UI)            |
+| GET    | `/openapi.json`  | OpenAPI 3 spec (generated from the zod schemas)       |
 | GET    | `/health`        | Liveness check                                        |
 | POST   | `/api/tasks`     | Create a task                                         |
 | GET    | `/api/tasks`     | List tasks with filtering, text search, pagination, sorting |
@@ -134,6 +137,10 @@ A **task**:
 ## API Reference
 
 Base URL assumes `http://localhost:3000`.
+
+> 💡 For interactive, try-it-out documentation, open **http://localhost:3000/docs**
+> (Swagger UI). The raw OpenAPI 3 spec is at `/openapi.json`. Both are generated
+> from the same zod validation schemas, so they always match the implementation.
 
 ### `GET /health`
 
